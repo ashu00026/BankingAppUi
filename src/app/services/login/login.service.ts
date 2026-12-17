@@ -19,4 +19,9 @@ export class LoginService {
     return this.http.get(environment.rooturl + AppConstants.LOGIN_API_URL, { observe: 'response',withCredentials: true });
   }
 
+  /** Fire-and-forget request that wakes the backend if the free server is asleep. */
+  wakeUpServer() {
+    this.http.get(environment.rooturl + AppConstants.NOTICES_API_URL).subscribe({ error: () => {} });
+  }
+
 }
